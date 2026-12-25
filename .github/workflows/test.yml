@@ -3,6 +3,10 @@ name: Test
 on:
   push:
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1"
+      timezone: "America/Chicago"
 
 permissions:
   contents: read
@@ -14,10 +18,19 @@ jobs:
       matrix:
         node-version: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts --no-audit
+          else
+            npm install --ignore-scripts --no-audit
+          fi
+      - name: Vulnerability check
+        run: npm audit --audit-level=low
       - run: npm test
       - run: npm run check
       - run: npm pack --dry-run
