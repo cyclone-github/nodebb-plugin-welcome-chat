@@ -1,3 +1,10 @@
+[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=cyclone-github&repo=nodebb-plugin-welcome-chat&theme=gruvbox)](https://github.com/cyclone-github/nodebb-plugin-welcome-chat/)
+
+[![GitHub issues](https://img.shields.io/github/issues/cyclone-github/nodebb-plugin-welcome-chat.svg)](https://github.com/cyclone-github/nodebb-plugin-welcome-chat/issues)
+[![License](https://img.shields.io/github/license/cyclone-github/nodebb-plugin-welcome-chat.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/release/cyclone-github/nodebb-plugin-welcome-chat.svg)](https://github.com/cyclone-github/nodebb-plugin-welcome-chat/releases)
+[![CI](https://github.com/cyclone-github/nodebb-plugin-welcome-chat/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/cyclone-github/nodebb-plugin-welcome-chat/actions/workflows/test.yml)
+
 # NodeBB Welcome Chat
 
 A configurable NodeBB plugin that automatically starts **a private welcome group chat** for a new member. The chat includes the member and the current members of selected staff groups, and sends an editable greeting from a staff account.
@@ -111,12 +118,22 @@ npm pack --dry-run
 
 Unit tests use doubles for NodeBB's modules. They do not verify NodeBB loading, ACP save/load, actual chat delivery or notifications. Before publishing, verify the plugin on a disposable NodeBB 4.14+ installation, then register a new test account for each delivery mode your forum uses.
 
+## Changelog
+
+- See [CHANGELOG.md](CHANGELOG.md) for version history.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT License.
+
+- Do not plagiarize, remove copyright notices, claim my work as your own, or redistribute any content in violation of the MIT License.
+- See [LICENSE](LICENSE) for licensing information.
 
 ## References
 
 - [NodeBB plugin documentation](https://docs.nodebb.org/development/plugins/)
 - [NodeBB plugin settings documentation](https://docs.nodebb.org/development/plugins/settings/)
 - [NodeBB plugin discovery (nbbpm)](https://docs.nodebb.org/development/plugins/)
+
+
+If you find this plugin useful, please consider giving this repository a star.
